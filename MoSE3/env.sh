@@ -1,0 +1,26 @@
+#!/bin/bash
+# 将依赖、缓存、临时文件和日志限制在本项目目录内。
+export MOSE3_ROOT=/home/em/szy/MoSE3
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONNOUSERSITE=1
+export TMPDIR="$MOSE3_ROOT/tmp"
+export TMP="$TMPDIR"
+export TEMP="$TMPDIR"
+export XDG_CACHE_HOME="$MOSE3_ROOT/cache/xdg"
+export XDG_CONFIG_HOME="$MOSE3_ROOT/state/config"
+export XDG_DATA_HOME="$MOSE3_ROOT/state/data"
+export XDG_STATE_HOME="$MOSE3_ROOT/state/state"
+export PIP_CACHE_DIR="$MOSE3_ROOT/cache/pip"
+export PIP_CONFIG_FILE=/dev/null
+export PIP_DISABLE_PIP_VERSION_CHECK=1
+export HF_HOME="$MOSE3_ROOT/cache/huggingface"
+export HF_HUB_CACHE="$HF_HOME/hub"
+export HF_XET_CACHE="$HF_HOME/xet"
+export TORCH_HOME="$MOSE3_ROOT/cache/torch"
+export PYTORCH_KERNEL_CACHE_PATH="$MOSE3_ROOT/cache/torch-kernels"
+export CUDA_CACHE_PATH="$MOSE3_ROOT/cache/cuda"
+export TRITON_CACHE_DIR="$MOSE3_ROOT/cache/triton"
+export IMAGEIO_USERDIR="$MOSE3_ROOT/cache/imageio"
+export MPLCONFIGDIR="$MOSE3_ROOT/cache/matplotlib"
+export NUMBA_CACHE_DIR="$MOSE3_ROOT/cache/numba"
+export PIP_PROGRESS_BAR=off

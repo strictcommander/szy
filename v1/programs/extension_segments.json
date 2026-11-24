@@ -1,0 +1,301 @@
+[
+  {
+    "name": "pc01c0_terminal1",
+    "camera": "BC-PC01-C0",
+    "seed": 200,
+    "end": 215,
+    "mode": "fixed",
+    "include_seed": false,
+    "start": 207
+  },
+  {
+    "name": "pc01c1_core1",
+    "camera": "BC-PC01-C1",
+    "seed": 206,
+    "end": 218,
+    "mode": "chain",
+    "include_seed": false
+  },
+  {
+    "name": "pc01c1_terminal1",
+    "camera": "BC-PC01-C1",
+    "seed": 212,
+    "end": 230,
+    "mode": "fixed",
+    "include_seed": false,
+    "start": 219
+  },
+  {
+    "name": "pc01c0_forward",
+    "camera": "BC-PC01-C0",
+    "seed": 518,
+    "end": 670,
+    "mode": "chain",
+    "point": [
+      3449,
+      1434
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc01c0_backward",
+    "camera": "BC-PC01-C0",
+    "seed": 518,
+    "end": 482,
+    "mode": "chain",
+    "point": [
+      3449,
+      1434
+    ],
+    "include_seed": false
+  },
+  {
+    "name": "pc01c0_early_edge",
+    "camera": "BC-PC01-C0",
+    "seed": 482,
+    "end": 460,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc01c0_late_edge",
+    "camera": "BC-PC01-C0",
+    "seed": 670,
+    "end": 690,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc01c1_forward",
+    "camera": "BC-PC01-C1",
+    "seed": 518,
+    "end": 602,
+    "mode": "chain",
+    "point": [
+      3478,
+      1164
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc01c1_backward",
+    "camera": "BC-PC01-C1",
+    "seed": 518,
+    "end": 506,
+    "mode": "chain",
+    "point": [
+      3478,
+      1164
+    ],
+    "include_seed": false
+  },
+  {
+    "name": "pc01c1_early_edge",
+    "camera": "BC-PC01-C1",
+    "seed": 512,
+    "end": 480,
+    "mode": "fixed",
+    "include_seed": false,
+    "start": 505
+  },
+  {
+    "name": "pc01c1_late_edge",
+    "camera": "BC-PC01-C1",
+    "seed": 700,
+    "end": 725,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc08c0_forward",
+    "camera": "BC-PC08-C0",
+    "seed": 518,
+    "end": 580,
+    "mode": "chain",
+    "point": [
+      391,
+      1346
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc08c0_backward",
+    "camera": "BC-PC08-C0",
+    "seed": 518,
+    "end": 512,
+    "mode": "chain",
+    "point": [
+      391,
+      1346
+    ],
+    "include_seed": false
+  },
+  {
+    "name": "pc08c0_early_edge",
+    "camera": "BC-PC08-C0",
+    "seed": 360,
+    "end": 340,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc08c0_late_edge",
+    "camera": "BC-PC08-C0",
+    "seed": 580,
+    "end": 605,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc08c1_forward",
+    "camera": "BC-PC08-C1",
+    "seed": 518,
+    "end": 600,
+    "mode": "chain",
+    "point": [
+      1683,
+      1518
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc08c1_backward",
+    "camera": "BC-PC08-C1",
+    "seed": 518,
+    "end": 375,
+    "mode": "chain",
+    "point": [
+      1683,
+      1518
+    ],
+    "include_seed": false
+  },
+  {
+    "name": "pc08c1_early_edge",
+    "camera": "BC-PC08-C1",
+    "seed": 375,
+    "end": 350,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc08c1_late_edge",
+    "camera": "BC-PC08-C1",
+    "seed": 600,
+    "end": 625,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc08c0_second_forward",
+    "camera": "BC-PC08-C0",
+    "seed": 850,
+    "end": 870,
+    "mode": "chain",
+    "point": [
+      2332,
+      557
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc08c0_second_backward",
+    "camera": "BC-PC08-C0",
+    "seed": 850,
+    "end": 790,
+    "mode": "chain",
+    "point": [
+      2332,
+      557
+    ],
+    "include_seed": false
+  },
+  {
+    "name": "pc08c0_second_early_edge",
+    "camera": "BC-PC08-C0",
+    "seed": 790,
+    "end": 760,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc08c1_second_forward",
+    "camera": "BC-PC08-C1",
+    "seed": 850,
+    "end": 870,
+    "mode": "chain",
+    "point": [
+      3132,
+      413
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc08c1_second_backward",
+    "camera": "BC-PC08-C1",
+    "seed": 850,
+    "end": 825,
+    "mode": "chain",
+    "point": [
+      3132,
+      413
+    ],
+    "include_seed": false
+  },
+  {
+    "name": "pc08c1_second_early_edge",
+    "camera": "BC-PC08-C1",
+    "seed": 825,
+    "end": 800,
+    "mode": "fixed",
+    "include_seed": false
+  },
+  {
+    "name": "pc08c0_clear450_forward",
+    "camera": "BC-PC08-C0",
+    "seed": 450,
+    "end": 511,
+    "mode": "chain",
+    "point": [
+      1517,
+      937
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc08c0_clear450_backward",
+    "camera": "BC-PC08-C0",
+    "seed": 450,
+    "end": 360,
+    "mode": "chain",
+    "point": [
+      1517,
+      937
+    ],
+    "include_seed": false
+  },
+  {
+    "name": "pc01c1_clear620_forward",
+    "camera": "BC-PC01-C1",
+    "seed": 620,
+    "end": 700,
+    "mode": "chain",
+    "point": [
+      2516,
+      589
+    ],
+    "include_seed": true
+  },
+  {
+    "name": "pc01c1_clear620_backward",
+    "camera": "BC-PC01-C1",
+    "seed": 620,
+    "end": 603,
+    "mode": "fixed",
+    "point": [
+      2516,
+      589
+    ],
+    "include_seed": false
+  }
+]
