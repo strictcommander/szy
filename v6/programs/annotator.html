@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>v6 原图四点标注</title>
+<style>body{font:16px system-ui;margin:20px;background:#18222e;color:#eef3f8}button,select,input{font:inherit;padding:7px;margin:4px}#view{overflow:auto;max-height:73vh;background:#080d14}canvas{display:block;cursor:crosshair}#status{color:#ffce75}small{display:block;margin:8px 0}</style>
+<h2>v6 原图四点标注</h2><div><button id="prev">上一张</button><select id="sample"></select><button id="next">下一张</button>
+<label>显示比例 <select id="zoom"><option value="0.25">25%</option><option value="0.5">50%</option><option value="1">100%</option></select></label></div>
+<div><select id="mode"><option value="bbox">整机框：依次点击左上、右下</option><option value="main_left">1 左主翼</option><option value="main_right">2 右主翼</option><option value="tail_left">3 左尾翼</option><option value="tail_right">4 右尾翼</option></select>
+<button id="missing">当前点不可测</button><button id="unknown">当前点身份不确定</button><label><input type="checkbox" id="present" checked>画面内有飞机</label></div>
+<small>按飞机自身的左右标注。身份不确定请保留未确认状态，这张图不能提交为训练标签。遮挡、模糊或无法测中心时选择不可测。没有自动填点。</small>
+<div id="view"><canvas id="canvas"></canvas></div><div id="status"></div>
+<div><input id="reviewer" placeholder="复核者姓名"><label><input id="reviewed" type="checkbox">已逐点核对原图</label><button id="save">保存本次复核</button></div>
+<script>
+const names=['main_left','main_right','tail_left','tail_right'],colors=['#ff3030','#00df60','#00a0ff','#f3a300'];
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),img=new Image();let manifest,record,boxStart=null,loading=false;
+const blank=()=>({source:'independent_reviewed_original',reviewed:false,reviewer:'',aircraft_present:true,bbox:null,points:Object.fromEntries(names.map(n=>[n,{state:'unreviewed',xy:null}]))});
+function draw(){if(loading)return;const z=Number($('zoom').value);canvas.width=img.naturalWidth*z;canvas.height=img.naturalHeight*z;ctx.drawImage(img,0,0,canvas.width,canvas.height);ctx.lineWidth=2;ctx.font='18px sans-serif';
+ if(record.bbox){let [l,t,r,b]=record.bbox;ctx.strokeStyle='#fff';ctx.strokeRect(l*z,t*z,(r-l)*z,(b-t)*z)}
+ names.forEach((n,i)=>{const p=record.points[n];if(p.xy){let[x,y]=p.xy;ctx.strokeStyle=colors[i];ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(x*z,y*z,6,0,Math.PI*2);ctx.stroke();ctx.fillText(i+1,x*z+9,y*z)}});
+ $('status').textContent=names.map((n,i)=>`${i+1}: ${record.points[n].state}`).join('　');}
+function busy(value){['prev','next','sample','mode','missing','unknown','present','save'].forEach(id=>$(id).disabled=value)}
+async function load(){loading=true;busy(true);canvas.style.visibility='hidden';boxStart=null;let id=$('sample').value;
+ record=await(await fetch('/label?id='+encodeURIComponent(id))).json()||blank();$('reviewed').checked=false;$('present').checked=record.aircraft_present;
+ img.onload=()=>{loading=false;busy(false);canvas.style.visibility='visible';draw()};img.onerror=()=>{$('status').textContent='原图读取失败，请检查服务器日志';};img.src='/image?id='+encodeURIComponent(id);}
+canvas.onclick=e=>{if(loading)return;const bounds=canvas.getBoundingClientRect(),z=Number($('zoom').value),xy=[(e.clientX-bounds.left)/z,(e.clientY-bounds.top)/z];const mode=$('mode').value;
+ if(mode==='bbox'){if(boxStart){record.bbox=[Math.min(boxStart[0],xy[0]),Math.min(boxStart[1],xy[1]),Math.max(boxStart[0],xy[0]),Math.max(boxStart[1],xy[1])];boxStart=null}else boxStart=xy}
+ else record.points[mode]={state:'measurable',xy};$('reviewed').checked=false;draw()};
+$('missing').onclick=()=>{let n=$('mode').value;if(names.includes(n)){record.points[n]={state:'not_measurable',xy:null};$('reviewed').checked=false;draw()}};
+$('unknown').onclick=()=>{let n=$('mode').value;if(names.includes(n)){record.points[n]={state:'identity_unknown',xy:null};$('reviewed').checked=false;draw()}};
+$('present').onchange=()=>{record.aircraft_present=$('present').checked;if(!record.aircraft_present){record.bbox=null;names.forEach(n=>record.points[n]={state:'not_measurable',xy:null})}$('reviewed').checked=false;draw()};
+$('zoom').onchange=draw;$('sample').onchange=load;
+for(const [id,step]of[['prev',-1],['next',1]])$(id).onclick=()=>{let s=$('sample');if(s.selectedIndex+step>=0&&s.selectedIndex+step<s.options.length){s.selectedIndex+=step;load()}};
+$('save').onclick=async()=>{record.reviewed=$('reviewed').checked;record.reviewer=$('reviewer').value;let response=await fetch('/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:$('sample').value,label:record})});let data=await response.json();$('status').textContent=data.error||('已保存：'+data.saved)};
+fetch('/manifest').then(r=>r.json()).then(data=>{manifest=data;for(const s of data.samples){const o=document.createElement('option');o.value=s.id;o.textContent=s.id+' / '+s.split;$('sample').appendChild(o)}load()});
+</script></html>
